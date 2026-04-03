@@ -1,4 +1,4 @@
-﻿using LibraryManagement.Models.Entities;
+using LibraryManagement.Models.Entities;
 using LibraryManagement.Models.ViewModels;
 using LibraryManagement.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -22,12 +22,14 @@ namespace LibraryManagement.Controllers
             return maTaiKhoan != null && vaiTro == "Admin";
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? keyword, string? chucVu)
         {
             if (!KiemTraTruyCap())
                 return RedirectToAction("AccessDenied", "Account");
 
-            var data = await _staffService.GetAllAsync();
+            var data = await _staffService.SearchAsync(keyword, chucVu);
+            ViewBag.Keyword = keyword;
+            ViewBag.ChucVu = chucVu;
             return View(data);
         }
 

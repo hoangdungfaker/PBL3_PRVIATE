@@ -1,4 +1,4 @@
-﻿using LibraryManagement.Data;
+using LibraryManagement.Data;
 using LibraryManagement.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -20,8 +20,24 @@ namespace LibraryManagement.Services
                     .ThenInclude(pq => pq.VaiTro)
                 .FirstOrDefaultAsync(t =>
                     t.Email == email &&
-                    t.MatKhau == matKhau &&
                     t.TrangThai == "HoatDong");
+
+            if (taiKhoan == null)
+                return null;
+
+            var isHashed = taiKhoan.MatKhau.StartsWith("$2");
+            var isValid = isHashed
+                ? BCrypt.Net.BCrypt.Verify(matKhau, taiKhoan.MatKhau)
+                : taiKhoan.MatKhau == matKhau;
+
+            if (!isValid)
+                return null;
+
+            if (!isHashed)
+            {
+                taiKhoan.MatKhau = BCrypt.Net.BCrypt.HashPassword(matKhau);
+                await _context.SaveChangesAsync();
+            }
 
             return taiKhoan;
         }
@@ -43,6 +59,26 @@ namespace LibraryManagement.Services
                 .Include(t => t.PhanQuyens)
                     .ThenInclude(pq => pq.VaiTro)
                 .FirstOrDefaultAsync(t => t.MaTaiKhoan == maTaiKhoan);
+        }
+
+        public async Task<(bool Success, string Message)> ChangePasswordAsync(int maTaiKhoan, string currentPassword, string newPassword)
+        {
+            var taiKhoan = await _context.TaiKhoans.FirstOrDefaultAsync(x => x.MaTaiKhoan == maTaiKhoan);
+            if (taiKhoan == null)
+                return (false, "Không tìm thấy tài khoản.");
+
+            var isHashed = taiKhoan.MatKhau.StartsWith("$2");
+            var isValid = isHashed
+                ? BCrypt.Net.BCrypt.Verify(currentPassword, taiKhoan.MatKhau)
+                : taiKhoan.MatKhau == currentPassword;
+
+            if (!isValid)
+                return (false, "Mật khẩu hiện tại không đúng.");
+
+            taiKhoan.MatKhau = BCrypt.Net.BCrypt.HashPassword(newPassword);
+            await _context.SaveChangesAsync();
+
+            return (true, "Đổi mật khẩu thành công.");
         }
     }
 }

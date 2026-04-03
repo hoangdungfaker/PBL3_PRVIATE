@@ -1,4 +1,4 @@
-﻿using LibraryManagement.Services;
+using LibraryManagement.Services;
 using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryManagement.Controllers
@@ -20,12 +20,18 @@ namespace LibraryManagement.Controllers
             return maTaiKhoan != null && vaiTro == "Admin";
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(DateTime? tuNgay, DateTime? denNgay)
         {
             if (!KiemTraTruyCap())
                 return RedirectToAction("AccessDenied", "Account");
 
-            var model = await _reportService.GetTongQuanAsync();
+            if (tuNgay.HasValue && denNgay.HasValue && tuNgay > denNgay)
+            {
+                TempData["Error"] = "Khoảng thời gian không hợp lệ.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var model = await _reportService.GetTongQuanAsync(tuNgay, denNgay);
             return View(model);
         }
     }

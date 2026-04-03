@@ -28,6 +28,47 @@
     <div class="alert alert-success">@TempData["Success"]</div>
 }
 
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (role == "Admin" || role == "ThuThu")
+{
+    var danhSachTaiKhoan = ViewBag.DanhSachTaiKhoan as List<LibraryManagement.Models.Entities.TaiKhoan> ?? new();
+
+    <div class="data-panel mb-3">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Từ khóa</label>
+                <input type="text" name="keyword" value="@ViewBag.Keyword" class="form-control" placeholder="Nội dung, người nhận, email" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Người nhận</label>
+                <select name="maTaiKhoan" class="form-select">
+                    <option value="">Tất cả</option>
+                    @foreach (var taiKhoan in danhSachTaiKhoan)
+                    {
+                        var selected = ViewBag.MaTaiKhoan != null && taiKhoan.MaTaiKhoan == (int)ViewBag.MaTaiKhoan;
+                        <option value="@taiKhoan.MaTaiKhoan" selected="@selected">@taiKhoan.HoTen - @taiKhoan.Email</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Trạng thái</label>
+                <select name="status" class="form-select">
+                    <option value="" selected="@(ViewBag.Status == null)">Tất cả</option>
+                    <option value="read" selected="@(ViewBag.Status == "read")">Đã đọc</option>
+                    <option value="unread" selected="@(ViewBag.Status == "unread")">Chưa đọc</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100">Lọc</button>
+            </div>
+        </form>
+    </div>
+}
+
 @if (!Model.Any())
 {
     <div class="empty-state">Chưa có thông báo nào.</div>
@@ -48,7 +89,7 @@ else
                         <th>Nội dung</th>
                         <th>Ngày gửi</th>
                         <th>Trạng thái</th>
-                        <th>Chi tiết</th>
+                        <th>Chức năng</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -87,6 +128,15 @@ else
                                             @Html.AntiForgeryToken()
                                             <input type="hidden" name="id" value="@item.MaThongBao" />
                                             <button type="submit" class="btn btn-success btn-sm">Đánh dấu</button>
+                                        </form>
+                                    }
+
+                                    @if (role == "Admin" || role == "ThuThu")
+                                    {
+                                        <form asp-action="Delete" method="post" class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@item.MaThongBao" />
+                                            <button type="submit" class="btn btn-danger btn-sm">Xoá</button>
                                         </form>
                                     }
                                 </div>

@@ -1,4 +1,4 @@
-﻿using LibraryManagement.Data;
+using LibraryManagement.Data;
 using LibraryManagement.Models.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,6 +17,33 @@ namespace LibraryManagement.Services
         {
             return await _context.NhanViens
                 .Include(x => x.TaiKhoan)
+                .Include(x => x.PhieuMuons)
+                .OrderBy(x => x.MaNhanVien)
+                .ToListAsync();
+        }
+
+        public async Task<List<NhanVien>> SearchAsync(string? keyword, string? chucVu)
+        {
+            var query = _context.NhanViens
+                .Include(x => x.TaiKhoan)
+                .Include(x => x.PhieuMuons)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(keyword))
+            {
+                var normalizedKeyword = keyword.Trim().ToLower();
+                query = query.Where(x =>
+                    (x.TaiKhoan != null && x.TaiKhoan.HoTen.ToLower().Contains(normalizedKeyword)) ||
+                    (x.TaiKhoan != null && x.TaiKhoan.Email.ToLower().Contains(normalizedKeyword)));
+            }
+
+            if (!string.IsNullOrWhiteSpace(chucVu))
+            {
+                var normalizedChucVu = chucVu.Trim().ToLower();
+                query = query.Where(x => x.ChucVu != null && x.ChucVu.ToLower().Contains(normalizedChucVu));
+            }
+
+            return await query
                 .OrderBy(x => x.MaNhanVien)
                 .ToListAsync();
         }

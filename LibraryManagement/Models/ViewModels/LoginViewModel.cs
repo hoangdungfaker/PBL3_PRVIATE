@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
 namespace LibraryManagement.Models.ViewModels
 {
@@ -11,5 +11,8 @@ namespace LibraryManagement.Models.ViewModels
         [Required(ErrorMessage = "Mật khẩu không được để trống.")]
         [DataType(DataType.Password)]
         public string MatKhau { get; set; } = string.Empty;
+
+        [Display(Name = "Ghi nhớ đăng nhập")]
+        public bool RememberMe { get; set; }
     }
 }

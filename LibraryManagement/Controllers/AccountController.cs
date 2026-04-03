@@ -1,4 +1,4 @@
-﻿using LibraryManagement.Models.ViewModels;
+using LibraryManagement.Models.ViewModels;
 using LibraryManagement.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -62,6 +62,44 @@ namespace LibraryManagement.Controllers
         public IActionResult AccessDenied()
         {
             return View();
+        }
+
+        [HttpGet]
+        public IActionResult ChangePassword()
+        {
+            if (HttpContext.Session.GetInt32("MaTaiKhoan") == null)
+            {
+                return RedirectToAction("Login");
+            }
+
+            return View(new ChangePasswordViewModel());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChangePassword(ChangePasswordViewModel model)
+        {
+            if (HttpContext.Session.GetInt32("MaTaiKhoan") == null)
+            {
+                return RedirectToAction("Login");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var maTaiKhoan = HttpContext.Session.GetInt32("MaTaiKhoan") ?? 0;
+            var result = await _accountService.ChangePasswordAsync(maTaiKhoan, model.CurrentPassword, model.NewPassword);
+
+            if (!result.Success)
+            {
+                ModelState.AddModelError(string.Empty, result.Message);
+                return View(model);
+            }
+
+            TempData["Success"] = result.Message;
+            return RedirectToAction(nameof(ChangePassword));
         }
     }
 }

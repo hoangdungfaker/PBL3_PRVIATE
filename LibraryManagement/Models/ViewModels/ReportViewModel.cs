@@ -1,7 +1,9 @@
-﻿namespace LibraryManagement.Models.ViewModels
+namespace LibraryManagement.Models.ViewModels
 {
     public class ReportViewModel
     {
+        public DateTime? TuNgay { get; set; }
+        public DateTime? DenNgay { get; set; }
         public int TongSoSach { get; set; }
         public int TongSoCuonSach { get; set; }
         public int TongSoDocGia { get; set; }

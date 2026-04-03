@@ -61,6 +61,7 @@
                     <div class="header-user-box">
                         <div class="user-chip">👤 @Context.Session.GetString("HoTen")</div>
                         <div class="role-chip">@Context.Session.GetString("VaiTro")</div>
+                        <a asp-controller="Account" asp-action="ChangePassword" class="logout-btn">Đổi mật khẩu</a>
                         <a asp-controller="Account" asp-action="Logout" class="logout-btn">Đăng xuất</a>
                     </div>
                 </div>

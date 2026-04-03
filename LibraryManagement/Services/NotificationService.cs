@@ -1,6 +1,5 @@
-﻿using LibraryManagement.Data;
+using LibraryManagement.Data;
 using LibraryManagement.Models.Entities;
-using LibraryManagement.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.Services
@@ -25,7 +24,38 @@ namespace LibraryManagement.Services
         public async Task<List<ThongBao>> GetByTaiKhoanAsync(int maTaiKhoan)
         {
             return await _context.ThongBaos
+                .Include(x => x.TaiKhoan)
                 .Where(x => x.MaTaiKhoan == maTaiKhoan)
+                .OrderByDescending(x => x.NgayGui)
+                .ToListAsync();
+        }
+
+        public async Task<List<ThongBao>> SearchAsync(int? maTaiKhoan, bool? daDoc, string? keyword)
+        {
+            var query = _context.ThongBaos
+                .Include(x => x.TaiKhoan)
+                .AsQueryable();
+
+            if (maTaiKhoan.HasValue)
+            {
+                query = query.Where(x => x.MaTaiKhoan == maTaiKhoan.Value);
+            }
+
+            if (daDoc.HasValue)
+            {
+                query = query.Where(x => x.DaDoc == daDoc.Value);
+            }
+
+            if (!string.IsNullOrWhiteSpace(keyword))
+            {
+                var normalizedKeyword = keyword.Trim().ToLower();
+                query = query.Where(x =>
+                    x.NoiDung.ToLower().Contains(normalizedKeyword) ||
+                    (x.TaiKhoan != null && x.TaiKhoan.HoTen.ToLower().Contains(normalizedKeyword)) ||
+                    (x.TaiKhoan != null && x.TaiKhoan.Email.ToLower().Contains(normalizedKeyword)));
+            }
+
+            return await query
                 .OrderByDescending(x => x.NgayGui)
                 .ToListAsync();
         }
@@ -85,6 +115,14 @@ namespace LibraryManagement.Services
                 var maTaiKhoan = phieu.TheThuVien.DocGia.MaTaiKhoan;
                 var noiDung = $"Phiếu mượn #{phieu.MaPhieu} của bạn đã quá hạn từ ngày {phieu.HanTra:dd/MM/yyyy}. Vui lòng trả sách sớm.";
 
+                var daTonTai = await _context.ThongBaos.AnyAsync(x =>
+                    x.MaTaiKhoan == maTaiKhoan &&
+                    x.NoiDung == noiDung &&
+                    x.NgayGui.Date == today);
+
+                if (daTonTai)
+                    continue;
+
                 var thongBao = new ThongBao
                 {
                     MaTaiKhoan = maTaiKhoan,
@@ -99,6 +137,17 @@ namespace LibraryManagement.Services
 
             await _context.SaveChangesAsync();
             return count;
+        }
+
+        public async Task<bool> DeleteAsync(int id)
+        {
+            var thongBao = await _context.ThongBaos.FirstOrDefaultAsync(x => x.MaThongBao == id);
+            if (thongBao == null)
+                return false;
+
+            _context.ThongBaos.Remove(thongBao);
+            await _context.SaveChangesAsync();
+            return true;
         }
     }
 }

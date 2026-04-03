@@ -1,4 +1,4 @@
-﻿using LibraryManagement.Models.ViewModels;
+using LibraryManagement.Models.ViewModels;
 using LibraryManagement.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -24,21 +24,33 @@ namespace LibraryManagement.Controllers
             return role == "Admin" || role == "ThuThu";
         }
 
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int? maTaiKhoan, string? status, string? keyword)
         {
             if (!DaDangNhap())
                 return RedirectToAction("Login", "Account");
 
             var role = HttpContext.Session.GetString("VaiTro");
-            var maTaiKhoan = HttpContext.Session.GetInt32("MaTaiKhoan") ?? 0;
+            var currentMaTaiKhoan = HttpContext.Session.GetInt32("MaTaiKhoan") ?? 0;
 
             if (role == "DocGia")
             {
-                var myNotifications = await _notificationService.GetByTaiKhoanAsync(maTaiKhoan);
+                var myNotifications = await _notificationService.GetByTaiKhoanAsync(currentMaTaiKhoan);
                 return View(myNotifications);
             }
 
-            var allNotifications = await _notificationService.GetAllAsync();
+            bool? daDoc = status switch
+            {
+                "read" => true,
+                "unread" => false,
+                _ => null
+            };
+
+            ViewBag.Keyword = keyword;
+            ViewBag.MaTaiKhoan = maTaiKhoan;
+            ViewBag.Status = status;
+            ViewBag.DanhSachTaiKhoan = await _notificationService.GetAllTaiKhoanAsync();
+
+            var allNotifications = await _notificationService.SearchAsync(maTaiKhoan, daDoc, keyword);
             return View(allNotifications);
         }
 
@@ -126,6 +138,21 @@ namespace LibraryManagement.Controllers
                 return RedirectToAction("AccessDenied", "Account");
 
             await _notificationService.MarkAsReadAsync(id);
+            return RedirectToAction(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            if (!LaAdminHoacThuThu())
+                return RedirectToAction("AccessDenied", "Account");
+
+            var result = await _notificationService.DeleteAsync(id);
+            TempData[result ? "Success" : "Error"] = result
+                ? "Xoá thông báo thành công."
+                : "Không tìm thấy thông báo để xoá.";
+
             return RedirectToAction(nameof(Index));
         }
     }

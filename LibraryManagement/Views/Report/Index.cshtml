@@ -6,6 +6,30 @@
 
 <h2 class="fw-bold text-dark mb-4">📊 Báo cáo thống kê hệ thống</h2>
 
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="card shadow-sm border-0 rounded-4 mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Từ ngày</label>
+                <input type="date" name="tuNgay" value="@Model.TuNgay?.ToString("yyyy-MM-dd")" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Đến ngày</label>
+                <input type="date" name="denNgay" value="@Model.DenNgay?.ToString("yyyy-MM-dd")" class="form-control" />
+            </div>
+            <div class="col-md-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100">Lọc báo cáo</button>
+                <a asp-action="Index" class="btn btn-outline-secondary w-100">Đặt lại</a>
+            </div>
+        </form>
+    </div>
+</div>
+
 <div class="row g-3 mb-4">
     <div class="col-md-3">
         <div class="card report-stat-card border-0 rounded-4" style="background: linear-gradient(135deg,#2463eb,#1f56c8);">
@@ -35,7 +59,7 @@
     </div>
 
     <div class="col-md-3">
-        <<div class="card report-stat-card border-0 rounded-4" style="background: linear-gradient(135deg,#29b6f6,#039be5);">
+        <div class="card report-stat-card border-0 rounded-4" style="background: linear-gradient(135deg,#29b6f6,#039be5);">
             <div class="card-body">
                 <h5>Tổng nhân viên</h5>
                 <h2>@Model.TongSoNhanVien</h2>
