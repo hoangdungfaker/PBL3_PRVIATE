@@ -1,17 +1,24 @@
-﻿@model LibraryManagement.Models.ViewModels.ReportViewModel
+@model LibraryManagement.Models.ViewModels.ReportViewModel
 
 @{
     ViewData["Title"] = "Báo cáo thống kê";
 }
 
-<h2 class="fw-bold text-dark mb-4">📊 Báo cáo thống kê hệ thống</h2>
+<div class="report-hero mb-4">
+    <div class="report-hero-copy">
+        <span class="report-eyebrow">Dashboard</span>
+        <h2>📊 Báo cáo thống kê hệ thống</h2>
+        <p>Theo dõi nhịp vận hành thư viện qua các chỉ số cốt lõi, biểu đồ trực quan và danh sách sách được mượn nhiều nhất.</p>
+    </div>
+    <div class="report-hero-glow"></div>
+</div>
 
 @if (TempData["Error"] != null)
 {
     <div class="alert alert-danger">@TempData["Error"]</div>
 }
 
-<div class="card shadow-sm border-0 rounded-4 mb-4">
+<div class="card report-filter-card shadow-sm border-0 rounded-4 mb-4">
     <div class="card-body">
         <form method="get" class="row g-3 align-items-end">
             <div class="col-md-4">
@@ -24,6 +31,7 @@
             </div>
             <div class="col-md-4 d-flex gap-2">
                 <button type="submit" class="btn btn-primary w-100">Lọc báo cáo</button>
+                <a asp-action="ExportCsv" asp-route-tuNgay="@Model.TuNgay?.ToString("yyyy-MM-dd")" asp-route-denNgay="@Model.DenNgay?.ToString("yyyy-MM-dd")" class="btn btn-success w-100">Xuất CSV</a>
                 <a asp-action="Index" class="btn btn-outline-secondary w-100">Đặt lại</a>
             </div>
         </form>
@@ -32,8 +40,9 @@
 
 <div class="row g-3 mb-4">
     <div class="col-md-3">
-        <div class="card report-stat-card border-0 rounded-4" style="background: linear-gradient(135deg,#2463eb,#1f56c8);">
+        <div class="card report-stat-card report-stat-card-primary border-0 rounded-4">
             <div class="card-body">
+                <span class="report-stat-kicker">Danh mục</span>
                 <h5>Tổng đầu sách</h5>
                 <h2>@Model.TongSoSach</h2>
             </div>
@@ -41,8 +50,9 @@
     </div>
 
     <div class="col-md-3">
-        <div class="card report-stat-card border-0 rounded-4" style="background: linear-gradient(135deg,#20a464,#168650);">
+        <div class="card report-stat-card report-stat-card-success border-0 rounded-4">
             <div class="card-body">
+                <span class="report-stat-kicker">Tồn kho</span>
                 <h5>Tổng cuốn sách</h5>
                 <h2>@Model.TongSoCuonSach</h2>
             </div>
@@ -50,8 +60,9 @@
     </div>
 
     <div class="col-md-3">
-        <div class="card report-stat-card border-0 rounded-4" style="background: linear-gradient(135deg,#ffc107,#f1a500); color:#1f2937;">
+        <div class="card report-stat-card report-stat-card-warning border-0 rounded-4">
             <div class="card-body">
+                <span class="report-stat-kicker">Người dùng</span>
                 <h5>Tổng độc giả</h5>
                 <h2>@Model.TongSoDocGia</h2>
             </div>
@@ -59,8 +70,9 @@
     </div>
 
     <div class="col-md-3">
-        <div class="card report-stat-card border-0 rounded-4" style="background: linear-gradient(135deg,#29b6f6,#039be5);">
+        <div class="card report-stat-card report-stat-card-info border-0 rounded-4">
             <div class="card-body">
+                <span class="report-stat-kicker">Vận hành</span>
                 <h5>Tổng nhân viên</h5>
                 <h2>@Model.TongSoNhanVien</h2>
             </div>
@@ -70,43 +82,49 @@
 
 <div class="row g-3 mb-4">
     <div class="col-md-4">
-        <div class="card shadow-sm border-0 rounded-4">
+        <div class="card report-status-card shadow-sm border-0 rounded-4">
             <div class="card-body">
-                <h5>📚 Phiếu đang mượn</h5>
+                <div class="report-status-icon">📚</div>
+                <h5>Phiếu đang mượn</h5>
                 <h3 class="text-primary">@Model.TongPhieuDangMuon</h3>
             </div>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card shadow-sm border-0 rounded-4">
+        <div class="card report-status-card shadow-sm border-0 rounded-4">
             <div class="card-body">
-                <h5>✅ Phiếu đã trả</h5>
+                <div class="report-status-icon">✅</div>
+                <h5>Phiếu đã trả</h5>
                 <h3 class="text-success">@Model.TongPhieuDaTra</h3>
             </div>
         </div>
     </div>
 
     <div class="col-md-4">
-        <div class="card shadow-sm border-0 rounded-4">
+        <div class="card report-status-card shadow-sm border-0 rounded-4">
             <div class="card-body">
-                <h5>⏰ Phiếu quá hạn</h5>
+                <div class="report-status-icon">⏰</div>
+                <h5>Phiếu quá hạn</h5>
                 <h3 class="text-danger">@Model.TongPhieuQuaHan</h3>
             </div>
         </div>
     </div>
 </div>
 
-<div class="card shadow-sm border-0 rounded-4 mb-4">
+<div class="card report-fine-card shadow-sm border-0 rounded-4 mb-4">
     <div class="card-body">
-        <h4 class="fw-bold text-danger">💰 Tổng tiền phạt chưa thanh toán</h4>
+        <div>
+            <span class="report-stat-kicker">Tài chính</span>
+            <h4 class="fw-bold text-danger">💰 Tổng tiền phạt chưa thanh toán</h4>
+        </div>
         <h2>@Model.TongTienPhatChuaThanhToan.ToString("N0") VNĐ</h2>
     </div>
 </div>
 
 <div class="row g-4 mb-4">
     <div class="col-lg-7">
-        <div class="card shadow-sm border-0 rounded-4 h-100">
+        <div class="card report-chart-card shadow-sm border-0 rounded-4 h-100">
             <div class="card-body">
                 <h4 class="fw-bold mb-3">📈 Biểu đồ cột tổng quan</h4>
                 <canvas id="barChart" height="120"></canvas>
@@ -115,7 +133,7 @@
     </div>
 
     <div class="col-lg-5">
-        <div class="card shadow-sm border-0 rounded-4 h-100">
+        <div class="card report-chart-card shadow-sm border-0 rounded-4 h-100">
             <div class="card-body">
                 <h4 class="fw-bold mb-3">🥧 Biểu đồ trạng thái phiếu mượn</h4>
                 <canvas id="pieChart" height="220"></canvas>
@@ -124,7 +142,7 @@
     </div>
 </div>
 
-<div class="card shadow-sm border-0 rounded-4">
+<div class="card report-table-card shadow-sm border-0 rounded-4">
     <div class="card-body">
         <h4 class="fw-bold mb-3">🔥 Top 10 sách được mượn nhiều</h4>
 

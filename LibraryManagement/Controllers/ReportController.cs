@@ -1,3 +1,4 @@
+using System.Text;
 using LibraryManagement.Services;
 using Microsoft.AspNetCore.Mvc;
 
@@ -33,6 +34,48 @@ namespace LibraryManagement.Controllers
 
             var model = await _reportService.GetTongQuanAsync(tuNgay, denNgay);
             return View(model);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ExportCsv(DateTime? tuNgay, DateTime? denNgay)
+        {
+            if (!KiemTraTruyCap())
+                return RedirectToAction("AccessDenied", "Account");
+
+            if (tuNgay.HasValue && denNgay.HasValue && tuNgay > denNgay)
+            {
+                TempData["Error"] = "Khoảng thời gian không hợp lệ.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            var model = await _reportService.GetTongQuanAsync(tuNgay, denNgay);
+            var builder = new StringBuilder();
+
+            builder.AppendLine("Bao cao thong ke thu vien");
+            builder.AppendLine($"Tu ngay,{tuNgay:yyyy-MM-dd}");
+            builder.AppendLine($"Den ngay,{denNgay:yyyy-MM-dd}");
+            builder.AppendLine();
+            builder.AppendLine("Chi so,Gia tri");
+            builder.AppendLine($"Tong dau sach,{model.TongSoSach}");
+            builder.AppendLine($"Tong cuon sach,{model.TongSoCuonSach}");
+            builder.AppendLine($"Tong doc gia,{model.TongSoDocGia}");
+            builder.AppendLine($"Tong nhan vien,{model.TongSoNhanVien}");
+            builder.AppendLine($"Tong phieu dang muon,{model.TongPhieuDangMuon}");
+            builder.AppendLine($"Tong phieu da tra,{model.TongPhieuDaTra}");
+            builder.AppendLine($"Tong phieu qua han,{model.TongPhieuQuaHan}");
+            builder.AppendLine($"Tong tien phat chua thanh toan,{model.TongTienPhatChuaThanhToan}");
+            builder.AppendLine();
+            builder.AppendLine("Top sach muon nhieu");
+            builder.AppendLine("Ma sach,Ten sach,Tac gia,So luot muon");
+
+            foreach (var item in model.TopSachMuonNhieu)
+            {
+                builder.AppendLine($"{item.MaSach},\"{item.TenSach.Replace("\"", "\"\"")}\",\"{item.TacGia.Replace("\"", "\"\"")}\",{item.SoLuotMuon}");
+            }
+
+            var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(builder.ToString())).ToArray();
+            var fileName = $"bao-cao-thu-vien-{DateTime.Now:yyyyMMdd-HHmmss}.csv";
+            return File(bytes, "text/csv; charset=utf-8", fileName);
         }
     }
 }

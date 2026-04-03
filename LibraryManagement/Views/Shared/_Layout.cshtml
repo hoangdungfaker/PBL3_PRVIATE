@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="utf-8" />
@@ -11,6 +11,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 <body>
+    @{
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? string.Empty;
+        string ActiveMenu(string controller) => string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+    }
 
     @if (Context.Session.GetInt32("MaTaiKhoan") != null)
     {
@@ -28,40 +32,40 @@
 
                 <div class="collapse navbar-collapse" id="mainNavbar">
                     <div class="navbar-nav me-auto align-items-xl-center">
-                        <a class="nav-link menu-link" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                        <a class="nav-link menu-link @ActiveMenu("Home")" asp-controller="Home" asp-action="Index">Trang chủ</a>
 
                         @if (Context.Session.GetString("VaiTro") == "Admin")
                         {
-                            <a class="nav-link menu-link" asp-controller="Book" asp-action="Index">Quản lý sách</a>
-                            <a class="nav-link menu-link" asp-controller="Reader" asp-action="Index">Độc giả</a>
-                            <a class="nav-link menu-link" asp-controller="Staff" asp-action="Index">Nhân viên</a>
-                            <a class="nav-link menu-link" asp-controller="LibraryCard" asp-action="Index">Thẻ thư viện</a>
-                            <a class="nav-link menu-link" asp-controller="Borrow" asp-action="Index">Mượn trả</a>
-                            <a class="nav-link menu-link" asp-controller="Report" asp-action="Index">Báo cáo</a>
-                            <a class="nav-link menu-link" asp-controller="Notification" asp-action="Index">Thông báo</a>
+                            <a class="nav-link menu-link @ActiveMenu("Book")" asp-controller="Book" asp-action="Index">Quản lý sách</a>
+                            <a class="nav-link menu-link @ActiveMenu("Reader")" asp-controller="Reader" asp-action="Index">Độc giả</a>
+                            <a class="nav-link menu-link @ActiveMenu("Staff")" asp-controller="Staff" asp-action="Index">Nhân viên</a>
+                            <a class="nav-link menu-link @ActiveMenu("LibraryCard")" asp-controller="LibraryCard" asp-action="Index">Thẻ thư viện</a>
+                            <a class="nav-link menu-link @ActiveMenu("Borrow")" asp-controller="Borrow" asp-action="Index">Mượn trả</a>
+                            <a class="nav-link menu-link @ActiveMenu("Report")" asp-controller="Report" asp-action="Index">Báo cáo</a>
+                            <a class="nav-link menu-link @ActiveMenu("Notification")" asp-controller="Notification" asp-action="Index">Thông báo</a>
                         }
 
                         @if (Context.Session.GetString("VaiTro") == "ThuThu")
                         {
-                            <a class="nav-link menu-link" asp-controller="Book" asp-action="Index">Quản lý sách</a>
-                            <a class="nav-link menu-link" asp-controller="Reader" asp-action="Index">Độc giả</a>
-                            <a class="nav-link menu-link" asp-controller="LibraryCard" asp-action="Index">Thẻ thư viện</a>
-                            <a class="nav-link menu-link" asp-controller="Borrow" asp-action="Index">Mượn trả</a>
-                            <a class="nav-link menu-link" asp-controller="Notification" asp-action="Index">Thông báo</a>
+                            <a class="nav-link menu-link @ActiveMenu("Book")" asp-controller="Book" asp-action="Index">Quản lý sách</a>
+                            <a class="nav-link menu-link @ActiveMenu("Reader")" asp-controller="Reader" asp-action="Index">Độc giả</a>
+                            <a class="nav-link menu-link @ActiveMenu("LibraryCard")" asp-controller="LibraryCard" asp-action="Index">Thẻ thư viện</a>
+                            <a class="nav-link menu-link @ActiveMenu("Borrow")" asp-controller="Borrow" asp-action="Index">Mượn trả</a>
+                            <a class="nav-link menu-link @ActiveMenu("Notification")" asp-controller="Notification" asp-action="Index">Thông báo</a>
                         }
 
                         @if (Context.Session.GetString("VaiTro") == "DocGia")
                         {
-                            <a class="nav-link menu-link" asp-controller="Book" asp-action="Index">Tra cứu sách</a>
-                            <a class="nav-link menu-link" asp-controller="Borrow" asp-action="History">Lịch sử mượn</a>
-                            <a class="nav-link menu-link" asp-controller="Notification" asp-action="Index">Thông báo</a>
+                            <a class="nav-link menu-link @ActiveMenu("Book")" asp-controller="Book" asp-action="Index">Tra cứu sách</a>
+                            <a class="nav-link menu-link @ActiveMenu("Borrow")" asp-controller="Borrow" asp-action="History">Lịch sử mượn</a>
+                            <a class="nav-link menu-link @ActiveMenu("Notification")" asp-controller="Notification" asp-action="Index">Thông báo</a>
                         }
                     </div>
 
                     <div class="header-user-box">
                         <div class="user-chip">👤 @Context.Session.GetString("HoTen")</div>
                         <div class="role-chip">@Context.Session.GetString("VaiTro")</div>
-                        <a asp-controller="Account" asp-action="ChangePassword" class="logout-btn">Đổi mật khẩu</a>
+                        <a asp-controller="Account" asp-action="ChangePassword" class="header-action-btn">Đổi mật khẩu</a>
                         <a asp-controller="Account" asp-action="Logout" class="logout-btn">Đăng xuất</a>
                     </div>
                 </div>

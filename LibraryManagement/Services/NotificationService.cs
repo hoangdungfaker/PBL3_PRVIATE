@@ -74,6 +74,14 @@ namespace LibraryManagement.Services
                 .ToListAsync();
         }
 
+        public async Task<List<string>> GetAllRolesAsync()
+        {
+            return await _context.VaiTros
+                .Select(x => x.TenVaiTro)
+                .OrderBy(x => x)
+                .ToListAsync();
+        }
+
         public async Task CreateAsync(int maTaiKhoan, string noiDung)
         {
             var thongBao = new ThongBao
@@ -86,6 +94,61 @@ namespace LibraryManagement.Services
 
             _context.ThongBaos.Add(thongBao);
             await _context.SaveChangesAsync();
+        }
+
+        public async Task<int> CreateBulkAsync(string recipientType, int? maTaiKhoan, string? vaiTro, string noiDung)
+        {
+            var targetTaiKhoans = new List<int>();
+
+            switch (recipientType)
+            {
+                case "single":
+                    if (!maTaiKhoan.HasValue)
+                        return 0;
+                    targetTaiKhoans.Add(maTaiKhoan.Value);
+                    break;
+
+                case "role":
+                    if (string.IsNullOrWhiteSpace(vaiTro))
+                        return 0;
+
+                    targetTaiKhoans = await _context.PhanQuyens
+                        .Include(x => x.VaiTro)
+                        .Where(x => x.VaiTro.TenVaiTro == vaiTro)
+                        .Select(x => x.MaTaiKhoan)
+                        .Distinct()
+                        .ToListAsync();
+                    break;
+
+                case "all":
+                    targetTaiKhoans = await _context.TaiKhoans
+                        .Select(x => x.MaTaiKhoan)
+                        .ToListAsync();
+                    break;
+
+                default:
+                    return 0;
+            }
+
+            if (!targetTaiKhoans.Any())
+                return 0;
+
+            var now = DateTime.Now;
+            var notifications = targetTaiKhoans
+                .Distinct()
+                .Select(id => new ThongBao
+                {
+                    MaTaiKhoan = id,
+                    NoiDung = noiDung,
+                    NgayGui = now,
+                    DaDoc = false
+                })
+                .ToList();
+
+            _context.ThongBaos.AddRange(notifications);
+            await _context.SaveChangesAsync();
+
+            return notifications.Count;
         }
 
         public async Task MarkAsReadAsync(int id)

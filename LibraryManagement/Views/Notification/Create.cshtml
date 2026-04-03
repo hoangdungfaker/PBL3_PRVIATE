@@ -1,4 +1,4 @@
-﻿@model LibraryManagement.Models.ViewModels.NotificationCreateViewModel
+@model LibraryManagement.Models.ViewModels.NotificationCreateViewModel
 
 @{
     ViewData["Title"] = "Gửi thông báo";
@@ -6,31 +6,72 @@
 
 <h2 class="fw-bold text-primary mb-4">📨 Gửi thông báo</h2>
 <div class="form-panel">
-<form asp-action="Create" method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+    <form asp-action="Create" method="post" class="row g-3">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-1"></div>
 
-    <div class="mb-3">
-        <label asp-for="MaTaiKhoan" class="form-label">Người nhận</label>
-        <select asp-for="MaTaiKhoan" class="form-select">
-            <option value="">-- Chọn tài khoản --</option>
-            @foreach (var tk in Model.DanhSachTaiKhoan)
-            {
-                <option value="@tk.MaTaiKhoan">@tk.HoTen - @tk.Email</option>
-            }
-        </select>
-        <span asp-validation-for="MaTaiKhoan" class="text-danger"></span>
-    </div>
+        <div class="col-md-4">
+            <label asp-for="RecipientType" class="form-label">Phạm vi gửi</label>
+            <select asp-for="RecipientType" class="form-select" id="recipientType">
+                <option value="single">Một tài khoản</option>
+                <option value="role">Theo vai trò</option>
+                <option value="all">Tất cả tài khoản</option>
+            </select>
+            <span asp-validation-for="RecipientType" class="text-danger"></span>
+        </div>
 
-    <div class="mb-3">
-        <label asp-for="NoiDung" class="form-label">Nội dung thông báo</label>
-        <textarea asp-for="NoiDung" class="form-control" rows="5"></textarea>
-        <span asp-validation-for="NoiDung" class="text-danger"></span>
-    </div>
+        <div class="col-md-8 recipient-block recipient-single">
+            <label asp-for="MaTaiKhoan" class="form-label">Người nhận</label>
+            <select asp-for="MaTaiKhoan" class="form-select">
+                <option value="">-- Chọn tài khoản --</option>
+                @foreach (var tk in Model.DanhSachTaiKhoan)
+                {
+                    <option value="@tk.MaTaiKhoan">@tk.HoTen - @tk.Email</option>
+                }
+            </select>
+            <span asp-validation-for="MaTaiKhoan" class="text-danger"></span>
+        </div>
 
-    <button type="submit" class="btn btn-primary">Gửi thông báo</button>
-    <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
-</form>
+        <div class="col-md-8 recipient-block recipient-role" style="display:none;">
+            <label asp-for="VaiTro" class="form-label">Vai trò nhận</label>
+            <select asp-for="VaiTro" class="form-select">
+                <option value="">-- Chọn vai trò --</option>
+                @foreach (var vaiTro in Model.DanhSachVaiTro)
+                {
+                    <option value="@vaiTro">@vaiTro</option>
+                }
+            </select>
+            <span asp-validation-for="VaiTro" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="NoiDung" class="form-label">Nội dung thông báo</label>
+            <textarea asp-for="NoiDung" class="form-control" rows="5" placeholder="Nhập nội dung muốn gửi"></textarea>
+            <span asp-validation-for="NoiDung" class="text-danger"></span>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Gửi thông báo</button>
+            <a asp-action="Index" class="btn btn-secondary">Quay lại</a>
+        </div>
+    </form>
 </div>
+
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const recipientType = document.getElementById("recipientType");
+            const singleBlock = document.querySelector(".recipient-single");
+            const roleBlock = document.querySelector(".recipient-role");
+
+            function syncRecipientBlocks() {
+                const mode = recipientType.value;
+                singleBlock.style.display = mode === "single" ? "" : "none";
+                roleBlock.style.display = mode === "role" ? "" : "none";
+            }
+
+            recipientType.addEventListener("change", syncRecipientBlocks);
+            syncRecipientBlocks();
+        });
+    </script>
 }

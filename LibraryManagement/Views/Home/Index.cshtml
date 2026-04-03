@@ -1,4 +1,4 @@
-﻿@{
+@{
     ViewData["Title"] = "Trang chủ";
     var hoTen = Context.Session.GetString("HoTen");
     var vaiTro = Context.Session.GetString("VaiTro");
@@ -84,93 +84,113 @@
         <h3>🚀 Truy cập nhanh</h3>
     </div>
 
-    <div class="row g-3 mb-5">
+    <div class="home-quick-grid mb-5">
         @if (vaiTro == "Admin")
         {
-            <div class="col-md-3">
-                <div class="feature-card">
-                    <h5>📘 Quản lý sách</h5>
-                    <p>Thêm, sửa, xoá và tra cứu đầu sách trong hệ thống.</p>
-                    <a asp-controller="Book" asp-action="Index" class="btn btn-primary">Truy cập</a>
+            <div class="feature-card feature-card-book">
+                <div class="feature-card-top">
+                    <span class="feature-pill">Danh mục</span>
+                    <span class="feature-icon">📘</span>
                 </div>
+                <h5>Quản lý sách</h5>
+                <p>Thêm, sửa, xoá và tổ chức kho đầu sách với giao diện quản trị tập trung.</p>
+                <a asp-controller="Book" asp-action="Index" class="btn btn-primary">Truy cập</a>
             </div>
 
-            <div class="col-md-3">
-                <div class="feature-card">
-                    <h5>👨‍🎓 Độc giả</h5>
-                    <p>Quản lý hồ sơ độc giả và trạng thái thẻ thư viện.</p>
-                    <a asp-controller="Reader" asp-action="Index" class="btn btn-success">Truy cập</a>
+            <div class="feature-card feature-card-reader">
+                <div class="feature-card-top">
+                    <span class="feature-pill">Hồ sơ</span>
+                    <span class="feature-icon">👨‍🎓</span>
                 </div>
+                <h5>Độc giả</h5>
+                <p>Quản lý hồ sơ người đọc, dữ liệu sinh viên và trạng thái đang hoạt động.</p>
+                <a asp-controller="Reader" asp-action="Index" class="btn btn-success">Truy cập</a>
             </div>
 
-            <div class="col-md-3">
-                <div class="feature-card">
-                    <h5>🔄 Mượn trả</h5>
-                    <p>Xử lý toàn bộ nghiệp vụ mượn, trả, gia hạn và phạt.</p>
-                    <a asp-controller="Borrow" asp-action="Index" class="btn btn-warning">Truy cập</a>
+            <div class="feature-card feature-card-borrow">
+                <div class="feature-card-top">
+                    <span class="feature-pill">Nghiệp vụ</span>
+                    <span class="feature-icon">🔄</span>
                 </div>
+                <h5>Mượn trả</h5>
+                <p>Xử lý nghiệp vụ mượn, trả, gia hạn và các tình huống phát sinh rõ ràng.</p>
+                <a asp-controller="Borrow" asp-action="Index" class="btn btn-warning">Truy cập</a>
             </div>
 
-            <div class="col-md-3">
-                <div class="feature-card">
-                    <h5>📊 Báo cáo</h5>
-                    <p>Xem thống kê tổng quan và biểu đồ hoạt động thư viện.</p>
-                    <a asp-controller="Report" asp-action="Index" class="btn btn-dark">Truy cập</a>
+            <div class="feature-card feature-card-report">
+                <div class="feature-card-top">
+                    <span class="feature-pill">Phân tích</span>
+                    <span class="feature-icon">📊</span>
                 </div>
+                <h5>Báo cáo</h5>
+                <p>Theo dõi thống kê tổng quan, biểu đồ trực quan và xuất dữ liệu nhanh.</p>
+                <a asp-controller="Report" asp-action="Index" class="btn btn-dark">Truy cập</a>
             </div>
         }
 
         @if (vaiTro == "ThuThu")
         {
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <h5>📘 Quản lý sách</h5>
-                    <p>Thêm, sửa, tra cứu và xem chi tiết đầu sách.</p>
-                    <a asp-controller="Book" asp-action="Index" class="btn btn-primary">Truy cập</a>
+            <div class="feature-card feature-card-book">
+                <div class="feature-card-top">
+                    <span class="feature-pill">Danh mục</span>
+                    <span class="feature-icon">📘</span>
                 </div>
+                <h5>Quản lý sách</h5>
+                <p>Thêm, sửa, tra cứu và rà soát trạng thái từng đầu sách trong kho.</p>
+                <a asp-controller="Book" asp-action="Index" class="btn btn-primary">Truy cập</a>
             </div>
 
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <h5>👨‍🎓 Độc giả</h5>
-                    <p>Quản lý độc giả, thẻ thư viện và thông tin liên quan.</p>
-                    <a asp-controller="Reader" asp-action="Index" class="btn btn-success">Truy cập</a>
+            <div class="feature-card feature-card-reader">
+                <div class="feature-card-top">
+                    <span class="feature-pill">Hồ sơ</span>
+                    <span class="feature-icon">👨‍🎓</span>
                 </div>
+                <h5>Độc giả</h5>
+                <p>Quản lý thông tin độc giả, thẻ thư viện và dữ liệu liên quan hằng ngày.</p>
+                <a asp-controller="Reader" asp-action="Index" class="btn btn-success">Truy cập</a>
             </div>
 
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <h5>🔄 Mượn trả</h5>
-                    <p>Xử lý mượn sách, trả sách và gia hạn phiếu mượn.</p>
-                    <a asp-controller="Borrow" asp-action="Index" class="btn btn-warning">Truy cập</a>
+            <div class="feature-card feature-card-borrow">
+                <div class="feature-card-top">
+                    <span class="feature-pill">Nghiệp vụ</span>
+                    <span class="feature-icon">🔄</span>
                 </div>
+                <h5>Mượn trả</h5>
+                <p>Xử lý mượn sách, trả sách và gia hạn phiếu mượn với quy trình rõ ràng.</p>
+                <a asp-controller="Borrow" asp-action="Index" class="btn btn-warning">Truy cập</a>
             </div>
         }
 
         @if (vaiTro == "DocGia")
         {
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <h5>📚 Tra cứu sách</h5>
-                    <p>Tìm kiếm theo tên sách, lọc theo thể loại và xem chi tiết.</p>
-                    <a asp-controller="Book" asp-action="Index" class="btn btn-primary">Truy cập</a>
+            <div class="feature-card feature-card-book">
+                <div class="feature-card-top">
+                    <span class="feature-pill">Khám phá</span>
+                    <span class="feature-icon">📚</span>
                 </div>
+                <h5>Tra cứu sách</h5>
+                <p>Tìm kiếm theo tên sách, lọc thể loại và xem chi tiết nhanh trong kho sách.</p>
+                <a asp-controller="Book" asp-action="Index" class="btn btn-primary">Truy cập</a>
             </div>
 
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <h5>🕘 Lịch sử mượn</h5>
-                    <p>Xem các phiếu mượn, hạn trả và trạng thái hiện tại.</p>
-                    <a asp-controller="Borrow" asp-action="History" class="btn btn-success">Truy cập</a>
+            <div class="feature-card feature-card-borrow">
+                <div class="feature-card-top">
+                    <span class="feature-pill">Theo dõi</span>
+                    <span class="feature-icon">🕘</span>
                 </div>
+                <h5>Lịch sử mượn</h5>
+                <p>Xem phiếu mượn, hạn trả và trạng thái hiện tại trong một nơi duy nhất.</p>
+                <a asp-controller="Borrow" asp-action="History" class="btn btn-success">Truy cập</a>
             </div>
 
-            <div class="col-md-4">
-                <div class="feature-card">
-                    <h5>🔔 Thông báo</h5>
-                    <p>Xem thông báo cá nhân và các nhắc nhở từ thư viện.</p>
-                    <a asp-controller="Notification" asp-action="Index" class="btn btn-dark">Truy cập</a>
+            <div class="feature-card feature-card-report">
+                <div class="feature-card-top">
+                    <span class="feature-pill">Nhắc nhở</span>
+                    <span class="feature-icon">🔔</span>
                 </div>
+                <h5>Thông báo</h5>
+                <p>Xem thông báo cá nhân và các nhắc nhở mới nhất từ thư viện số.</p>
+                <a asp-controller="Notification" asp-action="Index" class="btn btn-dark">Truy cập</a>
             </div>
         }
     </div>

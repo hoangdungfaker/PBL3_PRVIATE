@@ -62,7 +62,8 @@ namespace LibraryManagement.Controllers
 
             var vm = new NotificationCreateViewModel
             {
-                DanhSachTaiKhoan = await _notificationService.GetAllTaiKhoanAsync()
+                DanhSachTaiKhoan = await _notificationService.GetAllTaiKhoanAsync(),
+                DanhSachVaiTro = await _notificationService.GetAllRolesAsync()
             };
 
             return View(vm);
@@ -75,14 +76,36 @@ namespace LibraryManagement.Controllers
             if (!LaAdminHoacThuThu())
                 return RedirectToAction("AccessDenied", "Account");
 
+            if (model.RecipientType == "single" && !model.MaTaiKhoan.HasValue)
+            {
+                ModelState.AddModelError(nameof(model.MaTaiKhoan), "Vui lòng chọn tài khoản nhận thông báo.");
+            }
+
+            if (model.RecipientType == "role" && string.IsNullOrWhiteSpace(model.VaiTro))
+            {
+                ModelState.AddModelError(nameof(model.VaiTro), "Vui lòng chọn vai trò nhận thông báo.");
+            }
+
             if (!ModelState.IsValid)
             {
                 model.DanhSachTaiKhoan = await _notificationService.GetAllTaiKhoanAsync();
+                model.DanhSachVaiTro = await _notificationService.GetAllRolesAsync();
                 return View(model);
             }
 
-            await _notificationService.CreateAsync(model.MaTaiKhoan, model.NoiDung);
-            TempData["Success"] = "Gửi thông báo thành công.";
+            var count = await _notificationService.CreateBulkAsync(
+                model.RecipientType,
+                model.MaTaiKhoan,
+                model.VaiTro,
+                model.NoiDung);
+
+            TempData["Success"] = count switch
+            {
+                0 => "Không có người nhận phù hợp.",
+                1 => "Gửi thông báo thành công.",
+                _ => $"Đã gửi {count} thông báo."
+            };
+
             return RedirectToAction(nameof(Index));
         }
 
