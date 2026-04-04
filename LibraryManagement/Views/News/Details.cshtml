@@ -1,0 +1,104 @@
+@model LibraryManagement.Models.ViewModels.NewsDetailsViewModel
+
+@{
+    ViewData["Title"] = "Chi tiết tin tức";
+    var item = Model.Item;
+    var canManage = Context.Session.GetString("VaiTro") == "Admin" || Context.Session.GetString("VaiTro") == "ThuThu";
+}
+
+<article class="news-detail-page">
+    <div class="news-detail-header">
+        <div class="news-detail-meta">
+            <span>Tin thư viện</span>
+            <span>•</span>
+            <span>Đăng lúc @item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span>
+            <span>•</span>
+            <span>Người đăng: @item.CreatedBy</span>
+            @if (item.IsPinned)
+            {
+                <span class="news-pin-badge">Tin ghim</span>
+            }
+        </div>
+        <h1>@item.Title</h1>
+        <p class="news-detail-summary">@item.Summary</p>
+
+        @if (item.Tags.Any())
+        {
+            <div class="news-card-tags mt-3">
+                @foreach (var tag in item.Tags)
+                {
+                    <a asp-action="Index" asp-route-tag="@tag" class="news-tag-chip">@tag</a>
+                }
+            </div>
+        }
+
+        @if (item.UpdatedAt.HasValue)
+        {
+            <div class="news-detail-audit">
+                Cập nhật lúc @item.UpdatedAt.Value.ToString("dd/MM/yyyy HH:mm")
+                @if (!string.IsNullOrWhiteSpace(item.UpdatedBy))
+                {
+                    <span>bởi @item.UpdatedBy</span>
+                }
+            </div>
+        }
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+    {
+        <div class="news-detail-image">
+            <img src="@item.ImagePath" alt="@item.Title" />
+        </div>
+    }
+
+    <div class="news-detail-content">
+        @Html.Raw(item.Content)
+    </div>
+
+    <div class="news-detail-actions">
+        <a asp-action="Index" class="btn btn-outline-primary">Quay lại danh sách tin tức</a>
+        @if (canManage)
+        {
+            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-primary">Chỉnh sửa tin</a>
+        }
+    </div>
+
+    @if (Model.RelatedNews.Any())
+    {
+        <section class="news-related-section">
+            <h3>Các thông tin khác</h3>
+            <div class="news-related-list">
+                @foreach (var related in Model.RelatedNews)
+                {
+                    <a asp-action="Details" asp-route-id="@related.Id" class="news-related-item">
+                        <div class="news-related-title-row">
+                            <span class="news-related-title">@related.Title</span>
+                            @if (related.IsPinned)
+                            {
+                                <span class="news-pin-badge">Ghim</span>
+                            }
+                            else if (related.CreatedAt >= DateTime.Now.AddDays(-7))
+                            {
+                                <span class="news-related-new">NEW</span>
+                            }
+                        </div>
+                        <div class="news-related-meta">
+                            <span>📅 @related.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span>
+                            <span>•</span>
+                            <span>@related.CreatedBy</span>
+                        </div>
+                        @if (related.Tags.Any())
+                        {
+                            <div class="news-card-tags mt-2">
+                                @foreach (var tag in related.Tags.Take(3))
+                                {
+                                    <span class="news-tag-chip">@tag</span>
+                                }
+                            </div>
+                        }
+                    </a>
+                }
+            </div>
+        </section>
+    }
+</article>

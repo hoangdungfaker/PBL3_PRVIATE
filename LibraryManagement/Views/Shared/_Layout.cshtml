@@ -20,7 +20,6 @@
     {
         <nav class="navbar navbar-expand-xl navbar-custom">
             <div class="container-fluid px-4">
-
                 <a class="navbar-brand brand-custom" asp-controller="Home" asp-action="Index">
                     <span class="brand-icon">📚</span>
                     <span>LibraryManagement</span>
@@ -43,6 +42,7 @@
                             <a class="nav-link menu-link @ActiveMenu("Borrow")" asp-controller="Borrow" asp-action="Index">Mượn trả</a>
                             <a class="nav-link menu-link @ActiveMenu("Report")" asp-controller="Report" asp-action="Index">Báo cáo</a>
                             <a class="nav-link menu-link @ActiveMenu("Notification")" asp-controller="Notification" asp-action="Index">Thông báo</a>
+                            <a class="nav-link menu-link @ActiveMenu("News")" asp-controller="News" asp-action="Index">Tin tức</a>
                         }
 
                         @if (Context.Session.GetString("VaiTro") == "ThuThu")
@@ -52,6 +52,7 @@
                             <a class="nav-link menu-link @ActiveMenu("LibraryCard")" asp-controller="LibraryCard" asp-action="Index">Thẻ thư viện</a>
                             <a class="nav-link menu-link @ActiveMenu("Borrow")" asp-controller="Borrow" asp-action="Index">Mượn trả</a>
                             <a class="nav-link menu-link @ActiveMenu("Notification")" asp-controller="Notification" asp-action="Index">Thông báo</a>
+                            <a class="nav-link menu-link @ActiveMenu("News")" asp-controller="News" asp-action="Index">Tin tức</a>
                         }
 
                         @if (Context.Session.GetString("VaiTro") == "DocGia")
@@ -59,6 +60,7 @@
                             <a class="nav-link menu-link @ActiveMenu("Book")" asp-controller="Book" asp-action="Index">Tra cứu sách</a>
                             <a class="nav-link menu-link @ActiveMenu("Borrow")" asp-controller="Borrow" asp-action="History">Lịch sử mượn</a>
                             <a class="nav-link menu-link @ActiveMenu("Notification")" asp-controller="Notification" asp-action="Index">Thông báo</a>
+                            <a class="nav-link menu-link @ActiveMenu("News")" asp-controller="News" asp-action="Index">Tin tức</a>
                         }
                     </div>
 
@@ -82,8 +84,38 @@
     </main>
 
     <footer class="footer-custom">
-        <div class="container-fluid text-center">
-            © 2026 - LibraryManagement | Hệ thống quản lý thư viện
+        <div class="container-fluid footer-shell">
+            <div class="footer-grid">
+                <div class="footer-brand-block">
+                    <div class="footer-brand-title">Thư viện Bách khoa Đà Nẵng</div>
+                    <p class="footer-brand-copy">
+                        Không gian hỗ trợ tra cứu, mượn trả tài liệu và cập nhật thông tin học thuật cho sinh viên, giảng viên và cán bộ nhà trường.
+                    </p>
+                </div>
+
+                <div class="footer-info-block">
+                    <div class="footer-info-title">Liên hệ hỗ trợ</div>
+                    <ul class="footer-info-list">
+                        <li><strong>Hotline:</strong> 0236 3 739 694</li>
+                        <li><strong>Email:</strong> thuvien@dut.udn.vn</li>
+                        <li><strong>Giờ mở cửa:</strong> 07:30 - 17:00, Thứ 2 - Thứ 7</li>
+                    </ul>
+                </div>
+
+                <div class="footer-info-block">
+                    <div class="footer-info-title">Thông tin thư viện</div>
+                    <ul class="footer-info-list">
+                        <li><strong>Địa chỉ:</strong> 54 Nguyễn Lương Bằng, Liên Chiểu, Đà Nẵng</li>
+                        <li><strong>Hỗ trợ:</strong> Tra cứu tài liệu, nội quy, tin tức thư viện</li>
+                        <li><strong>Hệ thống:</strong> LibraryManagement 2026</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 LibraryManagement</span>
+                <span>Hệ thống quản lý thư viện dành cho Đại học Bách khoa - Đại học Đà Nẵng</span>
+            </div>
         </div>
     </footer>
 

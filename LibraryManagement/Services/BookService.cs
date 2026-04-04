@@ -1,5 +1,6 @@
-﻿using LibraryManagement.Data;
+using LibraryManagement.Data;
 using LibraryManagement.Models.Entities;
+using LibraryManagement.Models.ViewModels;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagement.Services
@@ -53,6 +54,41 @@ namespace LibraryManagement.Services
                 .Select(x => x.TheLoai!)
                 .Distinct()
                 .OrderBy(x => x)
+                .ToListAsync();
+        }
+
+        public async Task<List<Sach>> GetLatestBooksAsync(int count = 6)
+        {
+            return await _context.Sachs
+                .OrderByDescending(x => x.NamXuatBan ?? 0)
+                .ThenByDescending(x => x.MaSach)
+                .Take(count)
+                .ToListAsync();
+        }
+
+        public async Task<List<Sach>> GetFeaturedBooksAsync(int count = 4)
+        {
+            return await _context.Sachs
+                .Include(x => x.CuonSachs)
+                .OrderByDescending(x => x.CuonSachs.Count)
+                .ThenBy(x => x.TenSach)
+                .Take(count)
+                .ToListAsync();
+        }
+
+        public async Task<List<HomeCategoryViewModel>> GetTopCategoriesAsync(int count = 4)
+        {
+            return await _context.Sachs
+                .Where(x => x.TheLoai != null && x.TheLoai != "")
+                .GroupBy(x => x.TheLoai!)
+                .Select(g => new HomeCategoryViewModel
+                {
+                    TenTheLoai = g.Key,
+                    SoLuong = g.Count()
+                })
+                .OrderByDescending(x => x.SoLuong)
+                .ThenBy(x => x.TenTheLoai)
+                .Take(count)
                 .ToListAsync();
         }
 

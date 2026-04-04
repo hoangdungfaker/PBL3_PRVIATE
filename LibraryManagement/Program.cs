@@ -28,6 +28,7 @@ builder.Services.AddScoped<LibraryCardService>();
 builder.Services.AddScoped<BorrowService>();
 builder.Services.AddScoped<ReportService>();
 builder.Services.AddScoped<NotificationService>();
+builder.Services.AddSingleton<NewsService>();
 
 var app = builder.Build();
 
@@ -43,6 +44,31 @@ app.UseStaticFiles();
 app.UseRouting();
 
 app.UseSession();
+app.Use(async (context, next) =>
+{
+    if (context.Session.GetInt32("MaTaiKhoan") == null &&
+        context.Request.Cookies.TryGetValue(SessionHelper.RememberLoginCookieName, out var rememberValue) &&
+        int.TryParse(rememberValue, out var maTaiKhoan))
+    {
+        var accountService = context.RequestServices.GetRequiredService<AccountService>();
+        var taiKhoan = await accountService.GetByIdAsync(maTaiKhoan);
+
+        if (taiKhoan != null && taiKhoan.TrangThai == "HoatDong")
+        {
+            var vaiTro = taiKhoan.PhanQuyens
+                .Select(pq => pq.VaiTro.TenVaiTro)
+                .FirstOrDefault() ?? "DocGia";
+
+            SessionHelper.SignIn(context, taiKhoan, vaiTro);
+        }
+        else
+        {
+            context.Response.Cookies.Delete(SessionHelper.RememberLoginCookieName);
+        }
+    }
+
+    await next();
+});
 app.UseAuthorization();
 
 app.MapControllerRoute(

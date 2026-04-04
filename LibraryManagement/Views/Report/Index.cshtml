@@ -8,7 +8,8 @@
     <div class="report-hero-copy">
         <span class="report-eyebrow">Dashboard</span>
         <h2>📊 Báo cáo thống kê hệ thống</h2>
-        <p>Theo dõi nhịp vận hành thư viện qua các chỉ số cốt lõi, biểu đồ trực quan và danh sách sách được mượn nhiều nhất.</p>
+        <p>Theo dõi nhịp vận hành thư viện qua các chỉ số cốt lõi, biểu đồ trực quan và các bộ lọc thời gian nhanh.</p>
+        <div class="report-filter-caption mt-3">Bộ lọc hiện tại: @Model.MoTaBoLoc</div>
     </div>
     <div class="report-hero-glow"></div>
 </div>
@@ -20,6 +21,13 @@
 
 <div class="card report-filter-card shadow-sm border-0 rounded-4 mb-4">
     <div class="card-body">
+        <div class="report-preset-row mb-3">
+            <a asp-action="Index" asp-route-preset="7days" class="report-preset-chip @(Model.Preset == "7days" ? "active" : string.Empty)">7 ngày</a>
+            <a asp-action="Index" asp-route-preset="30days" class="report-preset-chip @(Model.Preset == "30days" ? "active" : string.Empty)">30 ngày</a>
+            <a asp-action="Index" asp-route-preset="month" class="report-preset-chip @(Model.Preset == "month" ? "active" : string.Empty)">Tháng này</a>
+            <a asp-action="Index" asp-route-preset="year" class="report-preset-chip @(Model.Preset == "year" ? "active" : string.Empty)">Năm nay</a>
+        </div>
+
         <form method="get" class="row g-3 align-items-end">
             <div class="col-md-4">
                 <label class="form-label">Từ ngày</label>
@@ -31,7 +39,7 @@
             </div>
             <div class="col-md-4 d-flex gap-2">
                 <button type="submit" class="btn btn-primary w-100">Lọc báo cáo</button>
-                <a asp-action="ExportCsv" asp-route-tuNgay="@Model.TuNgay?.ToString("yyyy-MM-dd")" asp-route-denNgay="@Model.DenNgay?.ToString("yyyy-MM-dd")" class="btn btn-success w-100">Xuất CSV</a>
+                <a asp-action="ExportCsv" asp-route-tuNgay="@Model.TuNgay?.ToString("yyyy-MM-dd")" asp-route-denNgay="@Model.DenNgay?.ToString("yyyy-MM-dd")" asp-route-preset="@Model.Preset" class="btn btn-success w-100">Xuất CSV</a>
                 <a asp-action="Index" class="btn btn-outline-secondary w-100">Đặt lại</a>
             </div>
         </form>
@@ -165,7 +173,7 @@
                     </thead>
                     <tbody>
                         @{
-                            int stt = 1;
+                            var stt = 1;
                         }
                         @foreach (var item in Model.TopSachMuonNhieu)
                         {

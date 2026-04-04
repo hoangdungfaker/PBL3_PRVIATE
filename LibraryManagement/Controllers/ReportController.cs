@@ -21,10 +21,12 @@ namespace LibraryManagement.Controllers
             return maTaiKhoan != null && vaiTro == "Admin";
         }
 
-        public async Task<IActionResult> Index(DateTime? tuNgay, DateTime? denNgay)
+        public async Task<IActionResult> Index(DateTime? tuNgay, DateTime? denNgay, string? preset)
         {
             if (!KiemTraTruyCap())
                 return RedirectToAction("AccessDenied", "Account");
+
+            (tuNgay, denNgay, preset) = ApplyPreset(tuNgay, denNgay, preset);
 
             if (tuNgay.HasValue && denNgay.HasValue && tuNgay > denNgay)
             {
@@ -33,14 +35,18 @@ namespace LibraryManagement.Controllers
             }
 
             var model = await _reportService.GetTongQuanAsync(tuNgay, denNgay);
+            model.Preset = preset;
+            model.MoTaBoLoc = BuildFilterDescription(tuNgay, denNgay, preset);
             return View(model);
         }
 
         [HttpGet]
-        public async Task<IActionResult> ExportCsv(DateTime? tuNgay, DateTime? denNgay)
+        public async Task<IActionResult> ExportCsv(DateTime? tuNgay, DateTime? denNgay, string? preset)
         {
             if (!KiemTraTruyCap())
                 return RedirectToAction("AccessDenied", "Account");
+
+            (tuNgay, denNgay, preset) = ApplyPreset(tuNgay, denNgay, preset);
 
             if (tuNgay.HasValue && denNgay.HasValue && tuNgay > denNgay)
             {
@@ -49,9 +55,11 @@ namespace LibraryManagement.Controllers
             }
 
             var model = await _reportService.GetTongQuanAsync(tuNgay, denNgay);
+            model.MoTaBoLoc = BuildFilterDescription(tuNgay, denNgay, preset);
             var builder = new StringBuilder();
 
             builder.AppendLine("Bao cao thong ke thu vien");
+            builder.AppendLine($"Bo loc,{model.MoTaBoLoc}");
             builder.AppendLine($"Tu ngay,{tuNgay:yyyy-MM-dd}");
             builder.AppendLine($"Den ngay,{denNgay:yyyy-MM-dd}");
             builder.AppendLine();
@@ -76,6 +84,33 @@ namespace LibraryManagement.Controllers
             var bytes = Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(builder.ToString())).ToArray();
             var fileName = $"bao-cao-thu-vien-{DateTime.Now:yyyyMMdd-HHmmss}.csv";
             return File(bytes, "text/csv; charset=utf-8", fileName);
+        }
+
+        private static (DateTime? tuNgay, DateTime? denNgay, string? preset) ApplyPreset(DateTime? tuNgay, DateTime? denNgay, string? preset)
+        {
+            var today = DateTime.Today;
+
+            return preset switch
+            {
+                "7days" => (today.AddDays(-6), today, preset),
+                "30days" => (today.AddDays(-29), today, preset),
+                "month" => (new DateTime(today.Year, today.Month, 1), today, preset),
+                "year" => (new DateTime(today.Year, 1, 1), today, preset),
+                _ => (tuNgay, denNgay, string.IsNullOrWhiteSpace(preset) ? null : preset)
+            };
+        }
+
+        private static string BuildFilterDescription(DateTime? tuNgay, DateTime? denNgay, string? preset)
+        {
+            return preset switch
+            {
+                "7days" => "7 ngày gần nhất",
+                "30days" => "30 ngày gần nhất",
+                "month" => "Từ đầu tháng đến nay",
+                "year" => "Từ đầu năm đến nay",
+                _ when tuNgay.HasValue || denNgay.HasValue => $"Từ {tuNgay:dd/MM/yyyy} đến {denNgay:dd/MM/yyyy}",
+                _ => "Toàn bộ thời gian"
+            };
         }
     }
 }

@@ -1,0 +1,95 @@
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const editor = document.getElementById("newsEditor");
+        const contentInput = document.getElementById("newsContentInput");
+        const form = document.getElementById("newsForm");
+        const inlineImageInput = document.getElementById("inlineImageInput");
+
+        if (!editor || !contentInput || !form || !inlineImageInput) {
+            return;
+        }
+
+        editor.innerHTML = contentInput.value || "<p>Nhập nội dung chi tiết tại đây...</p>";
+
+        function syncContent() {
+            contentInput.value = editor.innerHTML.trim();
+        }
+
+        function insertHtmlAtCursor(html) {
+            editor.focus();
+            document.execCommand("insertHTML", false, html);
+            syncContent();
+        }
+
+        document.querySelectorAll(".news-editor-toolbar [data-command]").forEach(button => {
+            button.addEventListener("click", function () {
+                editor.focus();
+                const command = this.dataset.command;
+                const value = this.dataset.value || null;
+                document.execCommand(command, false, value);
+                syncContent();
+            });
+        });
+
+        document.querySelectorAll(".news-editor-toolbar [data-block]").forEach(button => {
+            button.addEventListener("click", function () {
+                editor.focus();
+                document.execCommand("formatBlock", false, this.dataset.block);
+                syncContent();
+            });
+        });
+
+        const insertLinkBtn = document.getElementById("insertLinkBtn");
+        if (insertLinkBtn) {
+            insertLinkBtn.addEventListener("click", function () {
+                const url = window.prompt("Nhập liên kết:");
+                if (!url) return;
+                editor.focus();
+                document.execCommand("createLink", false, url);
+                syncContent();
+            });
+        }
+
+        const insertInlineImageBtn = document.getElementById("insertInlineImageBtn");
+        if (insertInlineImageBtn) {
+            insertInlineImageBtn.addEventListener("click", function () {
+                inlineImageInput.click();
+            });
+        }
+
+        inlineImageInput.addEventListener("change", function () {
+            const file = this.files && this.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                insertHtmlAtCursor(`<p><img src="${e.target.result}" alt="news-inline-image" /></p>`);
+            };
+            reader.readAsDataURL(file);
+            inlineImageInput.value = "";
+        });
+
+        editor.addEventListener("paste", function (event) {
+            const items = event.clipboardData && event.clipboardData.items;
+            if (!items) return;
+
+            for (const item of items) {
+                if (item.type && item.type.startsWith("image/")) {
+                    event.preventDefault();
+                    const file = item.getAsFile();
+                    if (!file) return;
+
+                    const reader = new FileReader();
+                    reader.onload = function (e) {
+                        insertHtmlAtCursor(`<p><img src="${e.target.result}" alt="pasted-image" /></p>`);
+                    };
+                    reader.readAsDataURL(file);
+                    return;
+                }
+            }
+        });
+
+        editor.addEventListener("input", syncContent);
+        form.addEventListener("submit", syncContent);
+    });
+</script>

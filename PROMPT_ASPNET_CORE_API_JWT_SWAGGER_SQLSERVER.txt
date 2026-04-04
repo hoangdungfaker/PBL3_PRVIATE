@@ -1,0 +1,338 @@
+Tôi muốn bạn xây dựng cho tôi một project ASP.NET Core Web API quy mô lớn, hoàn chỉnh, có thể chạy được ngay, phù hợp để làm bài tập lớn, đồ án môn học hoặc nền tảng để phát triển tiếp.
+
+Yêu cầu quan trọng:
+- Không chỉ phân tích, hãy triển khai hoàn chỉnh.
+- Hãy thiết kế như một project lớn, có kiến trúc rõ ràng, nghiệp vụ đầy đủ, dễ mở rộng.
+- Ưu tiên chạy được thật, build được thật, test được thật.
+- Nếu thiếu một vài chi tiết nhỏ, hãy tự giả định hợp lý và tiếp tục làm.
+
+================================================================
+1. THÔNG TIN ĐỀ TÀI
+================================================================
+- Tên đề tài: [Tên đề tài]
+- Mô tả bài toán:
+  [Mô tả ngắn 3-10 dòng về hệ thống, mục tiêu, bối cảnh sử dụng]
+
+- Mục tiêu hệ thống:
+  - [Mục tiêu 1]
+  - [Mục tiêu 2]
+  - [Mục tiêu 3]
+
+- Đối tượng sử dụng:
+  - [Admin]
+  - [Manager / Staff / Employee]
+  - [User / Customer / Student / Patient / Reader]
+
+================================================================
+2. CÔNG NGHỆ BẮT BUỘC
+================================================================
+- ASP.NET Core Web API
+- Entity Framework Core
+- SQL Server
+- Swagger / OpenAPI
+- JWT Authentication
+- Role-based Authorization
+- BCrypt password hashing
+- appsettings.json để cấu hình connection string và JWT secret
+
+Nếu phù hợp, hãy thêm:
+- AutoMapper hoặc mapping thủ công rõ ràng
+- Pagination, filtering, search
+- Seed data mẫu
+- Logging cơ bản
+- Error handling middleware hoặc exception handling thống nhất
+
+================================================================
+3. MỨC ĐỘ KỲ VỌNG
+================================================================
+Tôi không muốn chỉ có CRUD đơn giản.
+Tôi muốn một project nhìn giống sản phẩm thật ở mức học thuật tốt:
+- Có phân tầng rõ
+- Có nghiệp vụ chi tiết
+- Có bảo mật
+- Có validation
+- Có quan hệ dữ liệu hợp lý
+- Có API rõ ràng
+- Có dữ liệu mẫu
+- Có tài khoản mẫu
+- Có thể mở lên và chạy ngay
+
+================================================================
+4. NGHIỆP VỤ CHI TIẾT
+================================================================
+Hãy phân tích và triển khai đúng nghiệp vụ sau:
+
+4.1. Thực thể chính
+- [Thực thể 1]: [ý nghĩa + thuộc tính quan trọng]
+- [Thực thể 2]: [ý nghĩa + thuộc tính quan trọng]
+- [Thực thể 3]: [ý nghĩa + thuộc tính quan trọng]
+- [Thực thể 4]: [ý nghĩa + thuộc tính quan trọng]
+- [Thực thể 5]: [ý nghĩa + thuộc tính quan trọng]
+- [Thực thể 6]: [ý nghĩa + thuộc tính quan trọng]
+
+4.2. Quan hệ dữ liệu
+- [Ví dụ: Một người dùng có nhiều đơn hàng]
+- [Ví dụ: Một đơn hàng có nhiều chi tiết]
+- [Ví dụ: Một sản phẩm thuộc một danh mục]
+- [Ví dụ: Một sinh viên thuộc một lớp]
+- [Ví dụ: Một bệnh nhân có nhiều lịch khám]
+- [Ví dụ: Một nhân viên lập nhiều phiếu]
+
+4.3. Quy tắc nghiệp vụ bắt buộc
+- [Quy tắc 1]
+- [Quy tắc 2]
+- [Quy tắc 3]
+- [Quy tắc 4]
+- [Quy tắc 5]
+- [Quy tắc 6]
+- [Quy tắc 7]
+
+Ví dụ:
+- Không được tạo trùng mã
+- Không được xóa dữ liệu nếu đang có bản ghi liên quan
+- Không được tạo đơn hàng nếu không có chi tiết
+- Không được đặt lịch nếu trùng thời gian
+- Không được nhập số lượng âm
+- Không được duyệt yêu cầu nếu chưa đủ điều kiện
+- Chỉ Admin hoặc Manager mới được thực hiện một số thao tác
+- Người dùng thường chỉ được xem dữ liệu của chính mình
+- Mật khẩu phải được hash
+- Chỉ cho đăng nhập khi tài khoản đang hoạt động
+
+4.4. Workflow hoặc quy trình nghiệp vụ
+Hãy mô tả và code đúng quy trình chính của hệ thống.
+
+Ví dụ:
+- Người dùng đăng nhập
+- Tạo yêu cầu / đơn / phiếu
+- Nhân viên xử lý
+- Quản lý duyệt
+- Hệ thống cập nhật trạng thái
+- Có thể tra cứu lịch sử
+- Có thể thống kê báo cáo
+
+================================================================
+5. AUTHENTICATION VÀ AUTHORIZATION
+================================================================
+Hãy triển khai đầy đủ:
+
+5.1. Tài khoản
+- Entity tài khoản riêng
+- Email hoặc username đăng nhập
+- Password hash bằng BCrypt
+- Trạng thái tài khoản: hoạt động / khóa
+
+5.2. JWT
+- API login trả JWT token
+- Token có chứa role và thông tin người dùng cần thiết
+- Cấu hình JWT trong Program.cs
+- Secret key và expiration đặt trong appsettings.json
+
+5.3. Role-based authorization
+- Có các vai trò:
+  - [Admin]
+  - [Manager]
+  - [Staff]
+  - [User]
+
+- Hãy áp quyền rõ cho từng API
+
+Ví dụ:
+- Admin: toàn quyền
+- Manager: quản lý nghiệp vụ chính
+- Staff: thao tác vận hành
+- User: chỉ xem và thao tác dữ liệu cá nhân
+
+5.4. Swagger với JWT
+- Swagger phải hỗ trợ nhập Bearer token
+- Có cấu hình Authorize trong Swagger UI
+
+================================================================
+6. DATABASE VÀ EF CORE
+================================================================
+Yêu cầu:
+- Dùng EF Core Code First
+- Thiết kế entity hợp lý, không dư thừa
+- Khóa chính, khóa ngoại, index, unique phù hợp
+- Quan hệ 1-1, 1-n, n-n nếu cần
+- Tạo DbContext rõ ràng
+- Có migration hoặc ít nhất setup Code First chuẩn
+
+Seed data cần có:
+- Tài khoản mẫu cho từng role
+- Một số dữ liệu nghiệp vụ mẫu
+- Dữ liệu đủ để test API ngay trên Swagger
+
+Ví dụ seed:
+- Admin account
+- Staff account
+- User account
+- 5-20 bản ghi dữ liệu mẫu cho các bảng chính
+
+================================================================
+7. THIẾT KẾ API
+================================================================
+Tôi muốn API theo chuẩn RESTful và đủ dùng cho project lớn.
+
+Hãy tạo:
+- GET all
+- GET by id
+- POST create
+- PUT update
+- DELETE remove
+
+Ngoài ra nếu phù hợp thì thêm:
+- Search
+- Filter
+- Sort
+- Pagination
+- Report / statistics endpoints
+- Change status endpoints
+- Approve / reject endpoints
+
+Response API cần:
+- dễ hiểu
+- nhất quán
+- dễ test bằng Swagger/Postman
+
+Nếu phù hợp, response nên có dạng:
+- success
+- message
+- data
+
+================================================================
+8. DTO VÀ VALIDATION
+================================================================
+Hãy tách rõ:
+- Request DTO
+- Response DTO
+
+Yêu cầu:
+- Không bind entity trực tiếp ở controller nếu không cần
+- Validation bằng DataAnnotations hoặc cách phù hợp
+- Báo lỗi rõ ràng khi input sai
+
+Ví dụ validation:
+- Required
+- MaxLength
+- Email format
+- Range
+- Date logic
+- Business validation
+
+================================================================
+9. CẤU TRÚC PROJECT MONG MUỐN
+================================================================
+Hãy tổ chức project theo hướng rõ ràng như sau:
+
+- Controllers
+- Models
+  - Entities
+- DTOs
+- Data
+- Services
+- Helpers
+- Mappings (nếu cần)
+- Middleware (nếu cần)
+- appsettings.json
+- Program.cs
+
+Nếu cần, có thể thêm:
+- Common
+- Constants
+- Enums
+
+Tôi muốn code nhìn chuyên nghiệp, nhưng không quá enterprise phức tạp.
+
+================================================================
+10. CHẤT LƯỢNG CODE
+================================================================
+Yêu cầu:
+- Code rõ ràng
+- Dễ đọc
+- Dễ bảo trì
+- Tên class/method/biến có ý nghĩa
+- Không viết rối
+- Không over-engineering
+- Có comment ngắn ở đoạn logic khó
+- Phù hợp để giải thích với giảng viên
+
+================================================================
+11. NHỮNG THỨ TÔI MUỐN BẠN LÀM SAU KHI CODE XONG
+================================================================
+Sau khi hoàn thành project, hãy cung cấp:
+
+1. Tóm tắt kiến trúc project
+2. Danh sách entity chính
+3. Danh sách role và quyền
+4. Danh sách endpoint chính
+5. Cách chạy project
+6. Cách cấu hình database
+7. Cách migration/update database
+8. Tài khoản mẫu để đăng nhập
+9. Cách test bằng Swagger
+10. Nếu đã build thành công thì xác nhận rõ
+
+================================================================
+12. CÁCH LÀM VIỆC
+================================================================
+- Hãy đọc yêu cầu và tự suy luận đầy đủ trước khi code
+- Nếu có chỗ mơ hồ, chọn phương án hợp lý và triển khai luôn
+- Mục tiêu là tạo ra một project lớn, thực tế, chạy được
+- Không dừng ở mức skeleton
+- Tôi muốn có thể dùng project này làm nền để tiếp tục phát triển
+
+================================================================
+13. MẪU THÔNG TIN ĐỂ TÔI ĐIỀN NHANH
+================================================================
+Tên đề tài:
+Mô tả:
+Vai trò:
+Database:
+
+Thực thể chính:
+- 
+- 
+- 
+- 
+
+Quan hệ:
+- 
+- 
+- 
+- 
+
+Quy tắc nghiệp vụ:
+- 
+- 
+- 
+- 
+- 
+
+Chức năng chính:
+- 
+- 
+- 
+- 
+
+Yêu cầu thêm:
+- có JWT
+- có Swagger
+- có SQL Server
+- có seed data
+- có search/filter/pagination
+- có thống kê
+- có role-based authorization
+
+================================================================
+14. GHI CHÚ CUỐI
+================================================================
+Nếu đây là đề tài môn học, hãy ưu tiên:
+- đúng nghiệp vụ
+- chạy được
+- cấu trúc đẹp
+- dễ demo
+- dễ giải thích
+- có tính thực tế
+
+Không cần làm quá hàn lâm, nhưng phải đủ chỉnh chu để nhìn như một project lớn thật sự.

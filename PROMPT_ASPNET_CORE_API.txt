@@ -1,0 +1,135 @@
+Tôi muốn bạn xây dựng cho tôi một project ASP.NET Core Web API hoàn chỉnh, có thể chạy được ngay, phù hợp để nộp bài tập lớn hoặc đồ án môn học.
+
+A. Thông tin đề tài
+- Tên đề tài: [Tên đề tài]
+- Mô tả ngắn: [Mô tả 2-5 dòng hệ thống dùng để làm gì]
+- Đối tượng sử dụng:
+  - [Vai trò 1]
+  - [Vai trò 2]
+  - [Vai trò 3]
+
+B. Công nghệ bắt buộc
+- ASP.NET Core Web API
+- Entity Framework Core
+- Database: [SQL Server / SQLite]
+- Swagger
+- JWT Authentication nếu có tài khoản
+- Mật khẩu hash bằng BCrypt nếu có đăng nhập
+
+C. Nghiệp vụ chi tiết
+Hãy phân tích và triển khai theo đúng nghiệp vụ sau:
+
+1. Thực thể chính
+- [Thực thể 1]: [ý nghĩa, thuộc tính quan trọng]
+- [Thực thể 2]: [ý nghĩa, thuộc tính quan trọng]
+- [Thực thể 3]: [ý nghĩa, thuộc tính quan trọng]
+- [Thực thể 4]: [ý nghĩa, thuộc tính quan trọng]
+
+2. Quan hệ giữa các thực thể
+- [Ví dụ: Một lớp có nhiều sinh viên]
+- [Ví dụ: Một sinh viên thuộc một lớp]
+- [Ví dụ: Một sinh viên đăng ký nhiều môn học]
+- [Ví dụ: Một hóa đơn có nhiều chi tiết]
+- [Ví dụ: Một bác sĩ có nhiều lịch khám]
+
+3. Quy tắc nghiệp vụ bắt buộc
+- [Quy tắc 1]
+- [Quy tắc 2]
+- [Quy tắc 3]
+- [Quy tắc 4]
+- [Quy tắc 5]
+
+Ví dụ quy tắc nghiệp vụ:
+- Không được tạo trùng mã
+- Không được xóa nếu đang có dữ liệu liên quan
+- Không được đăng ký trùng trong cùng học kỳ
+- Không được mượn sách khi hết sách
+- Không được đặt lịch trùng giờ
+- Không được thanh toán số tiền âm
+- Không được tạo phiếu nếu thiếu chi tiết
+- Chỉ role nhất định mới được thực hiện thao tác nhất định
+
+4. Phân quyền
+- [Admin]: [quyền]
+- [Nhân viên]: [quyền]
+- [Người dùng]: [quyền]
+
+D. Chức năng cần có
+- CRUD đầy đủ cho các thực thể chính
+- API tìm kiếm
+- API lọc dữ liệu
+- API phân trang nếu phù hợp
+- API thống kê / báo cáo nếu phù hợp bài toán
+- API đăng nhập nếu có tài khoản
+- API phân quyền theo role nếu có nhiều vai trò
+
+E. Yêu cầu kỹ thuật triển khai
+- Thiết kế RESTful API
+- Dùng DTO cho request/response
+- Có validation dữ liệu đầu vào
+- Có xử lý lỗi cơ bản
+- Có seed data mẫu để test nhanh
+- Có cấu trúc code rõ ràng, dễ đọc, dễ giải thích với giảng viên
+- Không over-engineering
+- Ưu tiên thực dụng, chạy được ngay
+
+F. Cấu trúc project mong muốn
+- Controllers
+- Models/Entities
+- DTOs
+- Data
+- Services
+- Helpers hoặc Validators nếu cần
+- appsettings.json
+- Program.cs
+
+G. Đầu ra tôi muốn
+1. Tạo đầy đủ project và code hoàn chỉnh
+2. Tạo các entity, DTO, service, controller, DbContext
+3. Cấu hình Program.cs đầy đủ
+4. Tạo migration hoặc setup database rõ ràng
+5. Có seed data mẫu
+6. Liệt kê các endpoint chính
+7. Hướng dẫn chạy project
+8. Hướng dẫn test bằng Swagger/Postman
+9. Nếu build/test được thì xác nhận rõ
+
+H. Cách làm việc
+- Hãy tự phân tích nghiệp vụ trước khi code
+- Nếu thiếu chi tiết nhỏ, tự giả định hợp lý
+- Không chỉ phân tích, hãy triển khai luôn
+- Mục tiêu là để tôi có thể mở project lên và chạy được nhanh nhất
+
+Mẫu siêu nhanh để điền
+
+Tên đề tài:
+Mô tả:
+Vai trò:
+Database:
+
+Thực thể chính:
+- 
+- 
+- 
+
+Quan hệ:
+- 
+- 
+- 
+
+Quy tắc nghiệp vụ:
+- 
+- 
+- 
+- 
+
+Chức năng:
+- 
+- 
+- 
+
+Yêu cầu thêm:
+- có JWT / không JWT
+- có seed data
+- có thống kê
+- có search/filter/pagination

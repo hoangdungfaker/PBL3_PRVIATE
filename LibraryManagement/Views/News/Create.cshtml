@@ -1,0 +1,89 @@
+@model LibraryManagement.Models.ViewModels.NewsFormViewModel
+
+@{
+    ViewData["Title"] = "Thêm tin tức";
+}
+
+<div class="page-header">
+    <div class="page-header-title">
+        <h2>📝 Thêm tin tức</h2>
+        <p>Soạn nội dung trực tiếp, gắn tag, ghim tin nổi bật và chèn ảnh vào bài viết.</p>
+    </div>
+</div>
+
+<div class="form-panel">
+    <form asp-action="Create" method="post" enctype="multipart/form-data" class="row g-3" id="newsForm">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="col-12">
+            <label asp-for="Title" class="form-label">Tiêu đề</label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <label asp-for="Summary" class="form-label">Tóm tắt</label>
+            <textarea asp-for="Summary" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="Summary" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-8">
+            <label asp-for="TagInput" class="form-label">Tag</label>
+            <input asp-for="TagInput" class="form-control" placeholder="Ví dụ: Học bổng, Sinh viên, Tra cứu" />
+            <small class="text-muted">Cách nhau bằng dấu phẩy, tối đa 8 tag.</small>
+        </div>
+
+        <div class="col-md-4">
+            <label asp-for="ImageFile" class="form-label">Ảnh bìa tin tức</label>
+            <input asp-for="ImageFile" class="form-control" type="file" accept=".jpg,.jpeg,.png,.webp" />
+        </div>
+
+        <div class="col-12">
+            <label class="form-label">Nội dung chi tiết</label>
+            <div class="news-editor-shell">
+                <div class="news-editor-toolbar">
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-command="bold"><strong>B</strong></button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-command="italic"><em>I</em></button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-command="underline"><u>U</u></button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-block="h2">H2</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-block="h3">H3</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-command="insertUnorderedList">• List</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-command="insertOrderedList">1. List</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-command="formatBlock" data-value="blockquote">Quote</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="insertLinkBtn">Link</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" id="insertInlineImageBtn">Ảnh</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary" data-command="removeFormat">Xóa format</button>
+                </div>
+
+                <div id="newsEditor" class="news-editor" contenteditable="true"></div>
+            </div>
+            <textarea asp-for="Content" class="d-none" id="newsContentInput"></textarea>
+            <input type="file" id="inlineImageInput" class="d-none" accept=".jpg,.jpeg,.png,.webp" />
+            <span asp-validation-for="Content" class="text-danger"></span>
+        </div>
+
+        <div class="col-12">
+            <div class="d-flex flex-wrap gap-3">
+                <div class="form-check">
+                    <input asp-for="ShowInTicker" class="form-check-input" />
+                    <label asp-for="ShowInTicker" class="form-check-label">Hiển thị ở thanh TIN MỚI</label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="IsPinned" class="form-check-input" />
+                    <label asp-for="IsPinned" class="form-check-label">Ghim tin nổi bật</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Lưu tin tức</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Quay lại</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <partial name="_NewsEditorScripts" />
+}

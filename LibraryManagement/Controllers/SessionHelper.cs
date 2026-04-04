@@ -1,7 +1,11 @@
-﻿namespace LibraryManagement.Services
+using LibraryManagement.Models.Entities;
+
+namespace LibraryManagement.Services
 {
     public static class SessionHelper
     {
+        public const string RememberLoginCookieName = "remember_login";
+
         public static bool IsLoggedIn(HttpContext context)
         {
             return context.Session.GetInt32("MaTaiKhoan") != null;
@@ -35,6 +39,14 @@
         public static bool IsDocGia(HttpContext context)
         {
             return GetRole(context) == "DocGia";
+        }
+
+        public static void SignIn(HttpContext context, TaiKhoan taiKhoan, string vaiTro)
+        {
+            context.Session.SetInt32("MaTaiKhoan", taiKhoan.MaTaiKhoan);
+            context.Session.SetString("Email", taiKhoan.Email);
+            context.Session.SetString("HoTen", taiKhoan.HoTen);
+            context.Session.SetString("VaiTro", vaiTro);
         }
     }
 }

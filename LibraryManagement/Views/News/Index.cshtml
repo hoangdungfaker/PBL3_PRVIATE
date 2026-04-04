@@ -1,0 +1,132 @@
+@model List<LibraryManagement.Models.NewsItem>
+
+@{
+    ViewData["Title"] = "Tin tức thư viện";
+    var canManage = ViewBag.CanManage is true;
+    var keyword = ViewBag.Keyword as string;
+    var selectedTag = ViewBag.SelectedTag as string;
+    var allTags = ViewBag.AllTags as List<string> ?? new List<string>();
+}
+
+<div class="page-header">
+    <div class="page-header-title">
+        <h2>📰 Tin tức thư viện</h2>
+        <p>Cập nhật thông tin nổi bật, học bổng, hướng dẫn và các bản tin mới dành cho bạn đọc.</p>
+    </div>
+    @if (canManage)
+    {
+        <div class="toolbar-group">
+            <a asp-action="Create" class="btn btn-primary">+ Thêm tin tức</a>
+        </div>
+    }
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<div class="data-panel mb-4">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-lg-5">
+            <label class="form-label">Tìm kiếm tin</label>
+            <input type="text" name="keyword" value="@keyword" class="form-control" placeholder="Nhập tiêu đề, tóm tắt hoặc tag..." />
+        </div>
+        <div class="col-lg-4">
+            <label class="form-label">Lọc theo tag</label>
+            <select name="tag" class="form-select">
+                <option value="">Tất cả tag</option>
+                @foreach (var tag in allTags)
+                {
+                    <option value="@tag" selected="@(string.Equals(selectedTag, tag, StringComparison.OrdinalIgnoreCase))">@tag</option>
+                }
+            </select>
+        </div>
+        <div class="col-lg-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100">Lọc</button>
+            <a asp-action="Index" class="btn btn-outline-secondary w-100">Đặt lại</a>
+        </div>
+    </form>
+
+    @if (allTags.Any())
+    {
+        <div class="news-tag-cloud mt-3">
+            @foreach (var tag in allTags.Take(10))
+            {
+                <a asp-action="Index" asp-route-tag="@tag" class="news-tag-chip @(string.Equals(selectedTag, tag, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty)">@tag</a>
+            }
+        </div>
+    }
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty-state">Chưa có tin tức phù hợp với bộ lọc hiện tại.</div>
+}
+else
+{
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-6 col-xl-4">
+                <div class="news-grid-card">
+                    <a asp-action="Details" asp-route-id="@item.Id" class="news-grid-link">
+                        <div class="news-grid-image">
+                            @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                            {
+                                <img src="@item.ImagePath" alt="@item.Title" />
+                            }
+                            else
+                            {
+                                <div class="news-grid-placeholder">TIN</div>
+                            }
+                        </div>
+                        <div class="news-grid-body">
+                            <div class="news-grid-topline">
+                                <div class="news-grid-meta">@item.CreatedAt.ToString("dd/MM/yyyy HH:mm")</div>
+                                @if (item.IsPinned)
+                                {
+                                    <span class="news-pin-badge">Ghim</span>
+                                }
+                            </div>
+                            <h4>@item.Title</h4>
+                            <p>@item.Summary</p>
+                            <div class="news-grid-audit">Đăng bởi: @item.CreatedBy</div>
+                            @if (item.UpdatedAt.HasValue)
+                            {
+                                <div class="news-grid-audit">Cập nhật: @item.UpdatedAt.Value.ToString("dd/MM/yyyy HH:mm") bởi @item.UpdatedBy</div>
+                            }
+                            @if (item.Tags.Any())
+                            {
+                                <div class="news-card-tags">
+                                    @foreach (var tag in item.Tags.Take(4))
+                                    {
+                                        <span class="news-tag-chip">@tag</span>
+                                    }
+                                </div>
+                            }
+                            <span class="news-grid-read">Xem chi tiết</span>
+                        </div>
+                    </a>
+
+                    @if (canManage)
+                    {
+                        <div class="news-grid-delete d-flex gap-2">
+                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-outline-primary btn-sm">Sửa</a>
+                            <form asp-action="Delete" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}

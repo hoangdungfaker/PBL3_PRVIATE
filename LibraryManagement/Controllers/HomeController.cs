@@ -1,13 +1,23 @@
-using LibraryManagement.Services;
-using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 using LibraryManagement.Models;
+using LibraryManagement.Models.ViewModels;
+using LibraryManagement.Services;
+using Microsoft.AspNetCore.Mvc;
 
 namespace LibraryManagement.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly BookService _bookService;
+        private readonly NewsService _newsService;
+
+        public HomeController(BookService bookService, NewsService newsService)
+        {
+            _bookService = bookService;
+            _newsService = newsService;
+        }
+
+        public async Task<IActionResult> Index()
         {
             if (!SessionHelper.IsLoggedIn(HttpContext))
             {
@@ -17,7 +27,16 @@ namespace LibraryManagement.Controllers
             ViewBag.HoTen = SessionHelper.GetHoTen(HttpContext);
             ViewBag.VaiTro = SessionHelper.GetRole(HttpContext);
 
-            return View();
+            var model = new HomeViewModel
+            {
+                SachMoiCapNhat = await _bookService.GetLatestBooksAsync(),
+                SachDeXuat = await _bookService.GetFeaturedBooksAsync(),
+                TheLoaiNoiBat = await _bookService.GetTopCategoriesAsync(),
+                BanTinThuVien = await _newsService.GetTickerItemsAsync(),
+                TinNoiBat = await _newsService.GetLatestAsync()
+            };
+
+            return View(model);
         }
 
         public IActionResult Privacy()

@@ -2,6 +2,8 @@ namespace LibraryManagement.Models.ViewModels
 {
     public class ReportViewModel
     {
+        public string? Preset { get; set; }
+        public string MoTaBoLoc { get; set; } = "Toan bo thoi gian";
         public DateTime? TuNgay { get; set; }
         public DateTime? DenNgay { get; set; }
         public int TongSoSach { get; set; }

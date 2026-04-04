@@ -45,10 +45,25 @@ namespace LibraryManagement.Controllers
                 .Select(pq => pq.VaiTro.TenVaiTro)
                 .FirstOrDefault() ?? "DocGia";
 
-            HttpContext.Session.SetInt32("MaTaiKhoan", taiKhoan.MaTaiKhoan);
-            HttpContext.Session.SetString("Email", taiKhoan.Email);
-            HttpContext.Session.SetString("HoTen", taiKhoan.HoTen);
-            HttpContext.Session.SetString("VaiTro", vaiTro);
+            SessionHelper.SignIn(HttpContext, taiKhoan, vaiTro);
+
+            if (model.RememberMe)
+            {
+                Response.Cookies.Append(
+                    SessionHelper.RememberLoginCookieName,
+                    taiKhoan.MaTaiKhoan.ToString(),
+                    new CookieOptions
+                    {
+                        HttpOnly = true,
+                        IsEssential = true,
+                        Expires = DateTimeOffset.UtcNow.AddDays(30),
+                        SameSite = SameSiteMode.Lax
+                    });
+            }
+            else
+            {
+                Response.Cookies.Delete(SessionHelper.RememberLoginCookieName);
+            }
 
             return RedirectToAction("Index", "Home");
         }
@@ -56,6 +71,7 @@ namespace LibraryManagement.Controllers
         public IActionResult Logout()
         {
             HttpContext.Session.Clear();
+            Response.Cookies.Delete(SessionHelper.RememberLoginCookieName);
             return RedirectToAction("Login", "Account");
         }
 
